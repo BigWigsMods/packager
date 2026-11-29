@@ -3023,10 +3023,7 @@ upload_wowinterface() {
 				bcc) wowi_type="TBC-Classic" ;;
 				wrath) wowi_type="WOTLK-Classic" ;;
 				cata|mists) wowi_type="Cata-Classic" ;;
-				titan|forever)
-					echo "WARNING: No WoWInterface game type match for \"$type\", \"$type\" is not supported, ignoring" >&2
-					continue
-					;;
+				titan|forever) wowi_type="Forever" ;;
 				*) wowi_type="Retail"
 			esac
 			IFS=':' read -ra V <<< "${game_type_version[$type]}"
