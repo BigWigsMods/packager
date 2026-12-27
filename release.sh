@@ -1016,6 +1016,12 @@ if [ -f "$pkgmeta_file" ]; then
 		grep -n $'^[ ]*\t\+[[:blank:]]*[[:graph:]]' "$pkgmeta_file" | sed $'s/\t/^I/g'
 		exit 1
 	fi
+	# Only warn: unquoted wildcards like "- *.md" are not valid YAML, but they work here.
+	if command -v yq &>/dev/null && ! yaml_error=$( yq . < "$pkgmeta_file" 2>&1 >/dev/null ); then
+		echo "WARNING! Your pkgmeta file is not valid YAML. Some parts of it may be ignored." >&2
+		echo "$yaml_error" >&2
+		echo >&2
+	fi
 
 	yaml_eof=
 	while [ -z "$yaml_eof" ]; do
