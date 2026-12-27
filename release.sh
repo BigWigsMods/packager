@@ -775,6 +775,20 @@ set_info_hg() {
 set_info_file() {
 	local _si_file="$1"
 	if [[ $si_repo_type == "git" ]]; then
+		# Project substitutions can introduce file keywords. Keep the lookup on read errors.
+		local _si_status=0
+		LC_ALL=C grep -Fq -e '@file-' -e '@project-' "$_si_file" || _si_status=$?
+		if (( _si_status == 1 )); then
+			si_file_author=
+			si_file_timestamp=
+			si_file_hash=
+			si_file_revision=
+			si_file_abbreviated_hash=
+			si_file_date_iso=
+			si_file_date_integer=
+			return 0
+		fi
+
 		local _si_file_dir=${_si_file%/*} # set the working directory to file's directory to allow for submodule file info
 		_si_file=${_si_file##*/} # just need the filename
 		# Populate filter vars from the last commit the file was included in.
